@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Колесо IT-фортуны</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header><b class="logo">IT</b><b> IT ARENA</b><span>ДЕНЬ ИНФОРМАТИКИ</span></header>
+<main>
+<section class="intro">
+<p>ИНТЕРАКТИВНАЯ ИГРА</p>
+<h1>Колесо <em>IT-фортуны</em></h1>
+<div>Крути колесо, отвечай на вопросы и набирай баллы!</div>
+</section>
+
+<section id="registration" class="registration">
+  <h2>Перед началом игры</h2>
+  <p>Введи ник или название своей группы. Можно использовать любой язык.</p>
+  <form id="registrationForm">
+    <label for="nickname">Ник / название группы</label>
+    <input id="nickname" name="nickname" type="text" maxlength="30"
+           placeholder="Например: Киберкоманда" required autocomplete="off">
+    <button type="submit">Начать игру →</button>
+    <small id="registrationError" aria-live="polite"></small>
+  </form>
+</section>
+
+<section class="layout hidden" id="gameLayout">
+  <div class="wheel-card">
+    <div class="wheel-wrap">
+      <i class="pointer"></i>
+      <canvas id="wheel" width="600" height="600"></canvas>
+      <div class="hub"><b>IT</b><small>FORTUNE</small></div>
+    </div>
+    <button id="spinBtn">Крутить колесо ↻</button>
+    <p id="hint">Нажми на кнопку, чтобы начать</p>
+  </div>
+  <aside>
+    <div class="player">ИГРАЕТ<strong id="playerName">—</strong></div>
+    <div class="stats">
+      <div>РАУНД<strong id="round">0 / 20</strong></div>
+      <div>БАЛЛЫ<strong id="score">0</strong></div>
+    </div>
+    <h2>Категории</h2>
+    <ul id="categories"></ul>
+    <div class="rules">
+      <h3>Правила</h3>
+      <p>• Крути колесо и отвечай на вопрос.</p>
+      <p>• За правильный ответ начисляется 1 балл.</p>
+      <p>• Всего 20 раундов.</p>
+    </div>
+  </aside>
+</section>
+
+<section id="question" class="question hidden">
+  <div class="qtop"><span id="category"></span><span id="number"></span></div>
+  <h2 id="questionText"></h2>
+  <div id="answers" class="answers"></div>
+  <p id="feedback"></p>
+  <button id="next" class="hidden">Следующий раунд →</button>
+</section>
+
+<section id="result" class="result hidden">
+  <div class="trophy">🏆</div>
+  <p>ИГРА ЗАВЕРШЕНА</p>
+  <h2 id="resultTitle">Отличная работа!</h2>
+  <div>Результат <strong id="resultPlayer"></strong>: <strong id="finalScore">0</strong> из 20</div>
+  <p id="message"></p>
+  <button id="restart">Играть ещё раз ↻</button>
+</section>
+</main>
+<footer>IT ARENA • Колесо IT-фортуны</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
